@@ -2,7 +2,6 @@ name: Build Jailbreak Repo
 on:
   push:
     branches: [master, main]
-    paths: ['debs/**', 'repo.conf', 'scripts/build.py']
   workflow_dispatch:
 concurrency:
   group: build-repo
@@ -17,7 +16,11 @@ jobs:
         with:
           fetch-depth: 0
       - name: Build index
-        run: python3 scripts/build.py
+        env:
+          REPO_OWNER: ${{ github.repository_owner }}
+        run: |
+          sed -i "s/^GITHUB_USER=.*/GITHUB_USER=$REPO_OWNER/" repo.conf
+          python3 scripts/build.py
       - name: Commit and push
         run: |
           set -e
