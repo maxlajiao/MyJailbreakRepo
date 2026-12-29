@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的越狱插件源</title>
+<style>
+  :root {
+    --bg: #f6f8fa; --card: #ffffff; --fg: #1f2328; --muted: #656d76;
+    --line: #d0d7de; --accent: #2f81f7; --blue: #4fc3f7; --sileo: #2e9f8e; --irisin: #34c759;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 28px 18px 60px; }
+  .hero { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px 24px; text-align: center; }
+  .icon { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 6px 20px rgba(31,111,235,.22); }
+  h1 { margin: 14px 0 6px; font-size: 26px; letter-spacing: .3px; }
+  .typing { font: 600 15px/24px "Fira Code", ui-monospace, monospace; color: var(--accent); min-height: 24px; }
+  .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 16px 0 12px; }
+  .badge { display: inline-flex; overflow: hidden; border-radius: 5px; font-size: 12px; font-weight: 600; color: #fff; }
+  .badge span { padding: 3px 9px; }
+  .badge .k { background: #30363d; }
+  .badge .v { background: #4fc3f7; }
+  .badge.green .v { background: #34c759; }
+  .note { color: var(--muted); margin: 0; font-size: 14px; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 26px 0; }
+  h2 { font-size: 18px; margin: 0 0 12px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 9px 16px; border-radius: 7px; color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; border: 0; cursor: pointer; }
+  .btn.sileo { background: var(--sileo); }
+  .btn.irisin { background: var(--irisin); }
+  .btn.ghost { background: var(--card); color: var(--fg); border: 1px solid var(--line); }
+  .btn:hover { filter: brightness(.94); }
+  .urlbox { display: flex; align-items: center; gap: 8px; background: #f0f3f6; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; word-break: break-all; }
+  .urlbox code { flex: 1; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .toolbar input, .toolbar select { border: 1px solid var(--line); border-radius: 7px; padding: 8px 11px; font: inherit; background: var(--card); color: var(--fg); }
+  .toolbar input { flex: 1; min-width: 180px; }
+  .pkg { border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px; margin-bottom: 10px; }
+  .pkg-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .pkg-name { font-weight: 650; font-size: 15px; }
+  .pkg-ver { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .pkg-id { color: var(--muted); font-size: 12px; margin: 2px 0 6px; }
+  .pkg-desc { margin: 0 0 8px; font-size: 14px; }
+  .pkg-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+  .tag { background: #eef4fb; color: #165caa; border-radius: 4px; padding: 1px 7px; }
+  .pkg-meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .empty { color: var(--muted); text-align: center; padding: 24px 0; }
+  ol, ul { padding-left: 20px; margin: 0; }
+  li { margin: 5px 0; }
+  .foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 24px; }
+  code.inline { background: #eef1f4; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img class="icon" src="CydiaIcon.png" alt="源图标">
+    <h1 id="title">我的越狱插件源</h1>
+    <div class="typing" id="typing"></div>
+    <div class="badges">
+      <div class="badge"><span class="k">Packages</span><span class="v" id="b-count">0</span></div>
+      <div class="badge"><span class="k">Arch</span><span class="v" id="b-arch">-</span></div>
+      <div class="badge green"><span class="k">Suite</span><span class="v">stable</span></div>
+    </div>
+    <p class="note" id="note"></p>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>添加源</h2>
+    <div class="actions">
+      <a class="btn sileo" id="sileo" href="#">添加到 Sileo</a>
+      <a class="btn irisin" id="irisin" href="#">添加到 Irisin</a>
+    </div>
+    <div class="urlbox">
+      <code id="src"></code>
+      <button class="btn ghost" id="copy" type="button">复制</button>
+    </div>
+    <p class="note" style="margin-top:10px">在 Sileo / Irisin 的「软件源」中点「编辑」→「添加」，粘贴上面的地址即可。iPhone 上直接点按钮会自动跳转添加。</p>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>插件列表</h2>
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="搜索包名或描述">
+      <select id="sort">
+        <option value="new">按最新上架</option>
+        <option value="name">按名称</option>
+      </select>
+    </div>
+    <div id="list"></div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>上架自己的插件</h2>
+    <ol>
+      <li>把 <code class="inline">scripts/export-from-phone.sh</code> 传到手机，NewTerm 里运行 <code class="inline">bash export-from-phone.sh &lt;包名&gt;</code> 导出 <code class="inline">.deb</code></li>
+      <li>把 <code class="inline">.deb</code> 放进仓库 <code class="inline">debs/</code> 目录并推送</li>
+      <li>Actions 自动重建索引，在包管理器里刷新源即可看到</li>
+    </ol>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>免责声明</h2>
+    <p class="note" style="margin:0">所有插件版权归原作者所有，本源仅作个人备份与自用分享。安装前请自行确认来源与兼容性，越狱有风险。</p>
+  </div>
+
+  <div class="foot">感谢添加本源</div>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  const d = window.REPO_DATA || { config: {}, packages: [], dates: {} };
+  const c = d.config, pkgs = d.packages || [];
+  const src = c.SOURCE_URL || "https://YOUR_GITHUB_NAME.github.io/MY_REPO/";
+  document.title = c.REPO_TITLE || document.title;
+  document.getElementById("title").textContent = c.REPO_TITLE || "我的越狱插件源";
+  document.getElementById("note").textContent = c.SOURCE_NOTE || "";
+  document.getElementById("src").textContent = src;
+  document.getElementById("sileo").href = "sileo://source/" + src;
+  document.getElementById("irisin").href = "irisin://repository/add?url=" + encodeURIComponent(src);
+  document.getElementById("b-count").textContent = pkgs.length;
+  const archs = [...new Set(pkgs.map(p => p.architecture).filter(Boolean))];
+  document.getElementById("b-arch").textContent = archs.join(" / ") || "arm64e / arm64";
+
+  const lines = [c.REPO_TITLE || "My Jailbreak Repo", "Self-use Tweaks Backup", archs.join(" · ") || "arm64e · arm64"];
+  const el = document.getElementById("typing");
+  let li = 0, ci = 0, del = false;
+  function tick() {
+    const s = lines[li];
+    ci += del ? -1 : 1;
+    el.textContent = s.slice(0, ci);
+    if (!del && ci === s.length) { del = true; setTimeout(tick, 1400); return; }
+    if (del && ci === 0) { del = false; li = (li + 1) % lines.length; }
+    setTimeout(tick, del ? 35 : 70);
+  }
+  tick();
+
+  document.getElementById("copy").onclick = async function () {
+    try { await navigator.clipboard.writeText(src); }
+    catch (e) {
+      const t = document.createElement("textarea");
+      t.value = src; document.body.appendChild(t); t.select();
+      document.execCommand("copy"); t.remove();
+    }
+    this.textContent = "已复制";
+    setTimeout(() => { this.textContent = "复制"; }, 1500);
+  };
+
+  const list = document.getElementById("list"), q = document.getElementById("q"), sort = document.getElementById("sort");
+  function size(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB"; }
+  function render() {
+    const kw = q.value.trim().toLowerCase();
+    let arr = pkgs.filter(p => !kw || (p.name + " " + p.package + " " + p.description).toLowerCase().includes(kw));
+    arr.sort((a, b) => sort.value === "name" ? a.name.localeCompare(b.name) : (b.date || "").localeCompare(a.date || ""));
+    if (!arr.length) { list.innerHTML = '<div class="empty">' + (pkgs.length ? "没有匹配的插件" : "还没有上架插件，把 .deb 放进 debs/ 推送后会自动出现在这里") + "</div>"; return; }
+    list.innerHTML = arr.map(p => {
+      const date = (p.date || "").slice(0, 10);
+      return '<div class="pkg"><div class="pkg-top"><span class="pkg-name">' + esc(p.name) +
+        '</span><span class="pkg-ver">' + esc(p.version) + '</span></div><div class="pkg-id">' + esc(p.package) +
+        '</div><p class="pkg-desc">' + esc(p.description || "无描述") + '</p><div class="pkg-meta">' +
+        '<span class="tag">' + esc(p.architecture || "-") + '</span><span>' + size(p.size) + '</span><span>' + esc(date) +
+        '</span><a href="' + esc(src + p.filename) + '">下载 deb</a></div></div>';
+    }).join("");
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])); }
+  q.oninput = render; sort.onchange = render; render();
+})();
+</script>
+</body>
+</html>
