@@ -1,4 +1,4 @@
-![源图标](https://fanpengxian.github.io/MyJailbreakRepo/CydiaIcon.png)
+![源图标](https://maxlajiao.github.io/MyJailbreakRepo/CydiaIcon.png)
 
 # 我的越狱插件源
 
@@ -12,12 +12,12 @@
 
 ## 一键添加源
 
-[![添加到 Sileo](https://img.shields.io/badge/%E6%B7%BB%E5%8A%A0%E5%88%B0%20Sileo-2E9F8E?style=for-the-badge)](sileo://source/https://fanpengxian.github.io/MyJailbreakRepo/) [![添加到 Irisin](https://img.shields.io/badge/%E6%B7%BB%E5%8A%A0%E5%88%B0%20Irisin-34C759?style=for-the-badge)](irisin://repository/add?url=https%3A%2F%2Ffanpengxian.github.io%2FMyJailbreakRepo%2F)
+[![添加到 Sileo](https://img.shields.io/badge/%E6%B7%BB%E5%8A%A0%E5%88%B0%20Sileo-2E9F8E?style=for-the-badge)](sileo://source/https://maxlajiao.github.io/MyJailbreakRepo/) [![添加到 Irisin](https://img.shields.io/badge/%E6%B7%BB%E5%8A%A0%E5%88%B0%20Irisin-34C759?style=for-the-badge)](irisin://repository/add?url=https%3A%2F%2Fmaxlajiao.github.io%2FMyJailbreakRepo%2F)
 
 手动添加请复制源地址：
 
 ```
-https://fanpengxian.github.io/MyJailbreakRepo/
+https://maxlajiao.github.io/MyJailbreakRepo/
 ```
 
 在 Sileo / Irisin 的「软件源」中点「编辑」→「添加」，粘贴上面的地址即可。iPhone 上直接点按钮会自动跳转添加。
@@ -38,4 +38,4 @@ https://fanpengxian.github.io/MyJailbreakRepo/
 
 所有插件版权归原作者所有，本源仅作个人备份与自用分享。安装前请自行确认来源与兼容性，越狱有风险。
 
-[![](https://img.shields.io/badge/%E6%BA%90%E4%B8%BB%E9%A1%B5-fanpengxian.github.io-4FC3F7?style=for-the-badge&logo=githubpages&logoColor=white)](https://fanpengxian.github.io/MyJailbreakRepo/)
+[![](https://img.shields.io/badge/%E6%BA%90%E4%B8%BB%E9%A1%B5-maxlajiao.github.io-4FC3F7?style=for-the-badge&logo=githubpages&logoColor=white)](https://maxlajiao.github.io/MyJailbreakRepo/)
