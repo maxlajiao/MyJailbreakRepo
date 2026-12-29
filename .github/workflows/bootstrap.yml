@@ -1,0 +1,84 @@
+name: Bootstrap Repo
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bootstrap.yml']
+permissions:
+  contents: write
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and restore files
+        run: |
+          set -e
+          BASE="https://jb-repo-staging.app.workbuddy.host"
+          SC="?sharecode=IHQ6MP4XJC"
+          mkdir -p debs depictions scripts .github/workflows
+          for f in CydiaIcon.png index.html repo.conf scripts/build.py; do
+            curl -fsSL "$BASE/$f$SC" -o "$f"
+          done
+          touch debs/.gitkeep depictions/.gitkeep
+          python3 - <<'PY'
+          import base64
+          B = {
+            ".github/workflows/build-repo.yml": [
+              "bmFtZTogQnVpbGQgSmFpbGJyZWFrIFJlcG8Kb246CiAgcHVzaDoKICAgIGJyYW5jaGVzOiBbbWFpbl0KICAgIHBhdGhzOiBbJ2Rl",
+              "YnMvKionLCAncmVwby5jb25mJywgJ3NjcmlwdHMvYnVpbGQucHknXQogIHdvcmtmbG93X2Rpc3BhdGNoOgpjb25jdXJyZW5jeToK",
+              "ICBncm91cDogYnVpbGQtcmVwbwogIGNhbmNlbC1pbi1wcm9ncmVzczogdHJ1ZQpwZXJtaXNzaW9uczoKICBjb250ZW50czogd3Jp",
+              "dGUKam9iczoKICBidWlsZDoKICAgIHJ1bnMtb246IHVidW50dS1sYXRlc3QKICAgIHN0ZXBzOgogICAgICAtIHVzZXM6IGFjdGlv",
+              "bnMvY2hlY2tvdXRAdjQKICAgICAgICB3aXRoOgogICAgICAgICAgZmV0Y2gtZGVwdGg6IDAKICAgICAgLSBuYW1lOiBCdWlsZCBp",
+              "bmRleAogICAgICAgIHJ1bjogcHl0aG9uMyBzY3JpcHRzL2J1aWxkLnB5CiAgICAgIC0gbmFtZTogQ29tbWl0IGFuZCBwdXNoCiAg",
+              "ICAgICAgcnVuOiB8CiAgICAgICAgICBzZXQgLWUKICAgICAgICAgIGdpdCBjb25maWcgdXNlci5uYW1lICAiZ2l0aHViLWFjdGlv",
+              "bnNbYm90XSIKICAgICAgICAgIGdpdCBjb25maWcgdXNlci5lbWFpbCAiZ2l0aHViLWFjdGlvbnNbYm90XUB1c2Vycy5ub3JlcGx5",
+              "LmdpdGh1Yi5jb20iCiAgICAgICAgICBnaXQgYWRkIFBhY2thZ2VzIFBhY2thZ2VzLmd6IFJlbGVhc2UgZGF0ZXMuanNvbiBkYXRh",
+              "LmpzIFJFQURNRS5tZAogICAgICAgICAgaWYgZ2l0IGRpZmYgLS1jYWNoZWQgLS1xdWlldDsgdGhlbiBlY2hvICLntKLlvJXml6Dl",
+              "j5jljJbvvIzot7Pov4ciOyBleGl0IDA7IGZpCiAgICAgICAgICBnaXQgY29tbWl0IC1tICJjaG9yZTogcmVidWlsZCByZXBvIGlu",
+              "ZGV4IgogICAgICAgICAgZm9yIGF0dGVtcHQgaW4gMSAyIDM7IGRvCiAgICAgICAgICAgIGlmIGdpdCBwdXNoIG9yaWdpbiBIRUFE",
+              "Om1haW47IHRoZW4gZXhpdCAwOyBmaQogICAgICAgICAgICBnaXQgZmV0Y2ggb3JpZ2luIG1haW4KICAgICAgICAgICAgZ2l0IHJl",
+              "YmFzZSBvcmlnaW4vbWFpbiB8fCB7IGdpdCByZWJhc2UgLS1hYm9ydDsgZXhpdCAxOyB9CiAgICAgICAgICBkb25lCiAgICAgICAg",
+              "ICBnaXQgcHVzaCBvcmlnaW4gSEVBRDptYWluCg==",
+            ],
+            "scripts/export-from-phone.sh": [
+              "IyEvYmluL2Jhc2gKIyDlnKjotorni7EgaVBob25lIOeahCBOZXdUZXJtIOS4rei/kOihjO+8mmJhc2ggZXhwb3J0LWZyb20tcGhv",
+              "bmUuc2ggPOWMheWQjT4KIyDmiorlvZPliY3lt7Llronoo4XnmoTmj5Lku7bph43mlrDmiZPljIXmiJAgLmRlYu+8jOWvvOWHuuWI",
+              "sOW9k+WJjeebruW9leOAggpzZXQgLWUKUEtHPSIkMSIKWyAtbiAiJFBLRyIgXSB8fCB7IGVjaG8gIueUqOazlTogYmFzaCBleHBv",
+              "cnQtZnJvbS1waG9uZS5zaCA85YyF5ZCNPiI7IGVjaG8gIuafpeeci+WMheWQjTogZHBrZyAtbCB8IGdyZXAgLWkg5YWz6ZSu6K+N",
+              "IjsgZXhpdCAxOyB9ClsgIiQoaWQgLXUpIiA9ICIwIiBdIHx8IHsgZWNobyAi6K+35LulIHJvb3Qg6L+Q6KGMOiBzdSByb290IC1j",
+              "ICdiYXNoIGV4cG9ydC1mcm9tLXBob25lLnNoICRQS0cnIjsgZXhpdCAxOyB9CgpCQVNFPSIiClsgLWQgL3Zhci9qYiBdICYmIEJB",
+              "U0U9Ii92YXIvamIiCmV4cG9ydCBQQVRIPSIkQkFTRS91c3IvYmluOiRCQVNFL3Vzci9zYmluOiRQQVRIIgpTVEFUVVM9IiRCQVNF",
+              "L3Zhci9saWIvZHBrZy9zdGF0dXMiCklORk89IiRCQVNFL3Zhci9saWIvZHBrZy9pbmZvLyRQS0ciCgojIOS7jiBkcGtnIHN0YXR1",
+              "cyDmj5Dlj5bor6XljIXnmoQgY29udHJvbCDmrrUKYXdrIC12IHA9IiRQS0ciICcKICAvXiQvIHsgaWYgKGZvdW5kKSBleGl0OyBu",
+              "ZXh0IH0KICAvXlBhY2thZ2U6LyB7IGZvdW5kID0gKCQyID09IHApOyBpZiAoZm91bmQpIHByaW50OyBuZXh0IH0KICBmb3VuZCAm",
+              "JiAvXlN0YXR1czovIHsgbmV4dCB9CiAgZm91bmQgJiYgL15Db25mZmlsZXM6LyB7IHNraXAgPSAxOyBuZXh0IH0KICBmb3VuZCAm",
+              "JiBza2lwICYmIC9eIC8geyBuZXh0IH0KICBmb3VuZCB7IHNraXAgPSAwOyBwcmludCB9CicgIiRTVEFUVVMiID4gL3RtcC9jdGxf",
+              "JCQudHh0ClsgLXMgL3RtcC9jdGxfJCQudHh0IF0gfHwgeyBlY2hvICLmib7kuI3liLDlt7Llronoo4XljIU6ICRQS0ciOyBleGl0",
+              "IDE7IH0KClZFUj0kKGF3ayAtRic6ICcgJy9eVmVyc2lvbjove3ByaW50ICQyOyBleGl0fScgL3RtcC9jdGxfJCQudHh0KQpBUkNI",
+              "PSQoYXdrIC1GJzogJyAnL15BcmNoaXRlY3R1cmU6L3twcmludCAkMjsgZXhpdH0nIC90bXAvY3RsXyQkLnR4dCkKWyAtZiAiJElO",
+              "Rk8ubGlzdCIgXSB8fCB7IGVjaG8gIuaJvuS4jeWIsOaWh+S7tuWIl+ihqDogJElORk8ubGlzdCI7IGV4aXQgMTsgfQoKVE1QPSIv",
+              "dG1wL3JlcGFja18kJCIKbWtkaXIgLXAgIiRUTVAvREVCSUFOIgpjcCAvdG1wL2N0bF8kJC50eHQgIiRUTVAvREVCSUFOL2NvbnRy",
+              "b2wiCnJtIC1mIC90bXAvY3RsXyQkLnR4dApmb3IgZiBpbiBjb25mZmlsZXMgcHJlaW5zdCBwb3N0aW5zdCBwcmVybSBwb3N0cm0g",
+              "dHJpZ2dlcnM7IGRvCiAgWyAtZiAiJElORk8uJGYiIF0gJiYgY3AgIiRJTkZPLiRmIiAiJFRNUC9ERUJJQU4vJGYiCmRvbmUKZm9y",
+              "IGYgaW4gIiRUTVAvREVCSUFOIi97cHJlaW5zdCxwb3N0aW5zdCxwcmVybSxwb3N0cm19OyBkbwogIFsgLWYgIiRmIiBdICYmIGNo",
+              "bW9kIDc1NSAiJGYiCmRvbmUKCndoaWxlIElGUz0gcmVhZCAtciBwYXRoOyBkbwogIFsgLW4gIiRwYXRoIiBdIHx8IGNvbnRpbnVl",
+              "CiAgWyAtZSAiJHBhdGgiIF0gfHwgWyAtTCAiJHBhdGgiIF0gfHwgY29udGludWUKICBkZXN0PSIkVE1QJHBhdGgiCiAgbWtkaXIg",
+              "LXAgIiQoZGlybmFtZSAiJGRlc3QiKSIKICBjcCAtYXAgIiRwYXRoIiAiJGRlc3QiIDI+L2Rldi9udWxsIHx8IGNwIC1wICIkcGF0",
+              "aCIgIiRkZXN0Igpkb25lIDwgIiRJTkZPLmxpc3QiCgpPVVQ9IiR7UEtHfV8ke1ZFUn1fJHtBUkNIfS5kZWIiCmRwa2ctZGViIC1i",
+              "ICIkVE1QIiAiJE9VVCIKcm0gLXJmICIkVE1QIgplY2hvICLlt7Llr7zlh7o6ICRPVVQiCmVjaG8gIuaKiui/meS4quaWh+S7tuS8",
+              "oOWIsOeUteiEke+8jOaUvui/m+S7k+W6kyBkZWJzLyDnm67lvZXlkI7mjqjpgIHljbPlj6/kuIrmnrbjgIIiCg==",
+            ],
+          }
+          for path, chunks in B.items():
+              open(path, "wb").write(base64.b64decode("".join(chunks)))
+          PY
+          python3 scripts/build.py
+          rm .github/workflows/bootstrap.yml
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: bootstrap jailbreak repo"
+          git push
