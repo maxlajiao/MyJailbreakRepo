@@ -11,6 +11,17 @@ window.REPO_DATA = {
   },
   "packages": [
     {
+      "package": "im.mjh.mingcalcunlock.roothide",
+      "name": "小明计算器永久会员 (Roothide)",
+      "version": "1.0.0",
+      "architecture": "iphoneos-arm64e",
+      "description": "为小明计算器启用本机永久会员状态。",
+      "filename": "debs/im.mjh.mingcalcunlock.roothide_1.0.0_iphoneos-arm64e.deb",
+      "size": 3040,
+      "date": "2026-12-30T00:10:09+08:00",
+      "depiction": ""
+    },
+    {
       "package": "com.ylr.wifimasterkeyadkiller",
       "name": "WiFi Master Key AdKiiler",
       "version": "1.5.5",
@@ -23,6 +34,7 @@ window.REPO_DATA = {
     }
   ],
   "dates": {
+    "debs/im.mjh.mingcalcunlock.roothide_1.0.0_iphoneos-arm64e.deb": "2026-12-30T00:10:09+08:00",
     "debs/ylr.wifimasterkeyadkiller_arm64.deb": "2026-12-29T19:13:59+08:00",
     "debs/.gitkeep": "2026-12-29T07:21:33Z"
   }

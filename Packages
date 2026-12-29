@@ -1,3 +1,17 @@
+Package: im.mjh.mingcalcunlock.roothide
+Name: 小明计算器永久会员 (Roothide)
+Description: 为小明计算器启用本机永久会员状态。
+Maintainer: Junhong
+Author: Junhong
+Section: Tweaks
+Architecture: iphoneos-arm64e
+Version: 1.0.0
+Installed-Size: 136
+Filename: debs/im.mjh.mingcalcunlock.roothide_1.0.0_iphoneos-arm64e.deb
+Size: 3040
+MD5sum: c0e673d8ce71e36513b62f0ac2a5399e
+SHA256: 97dace4c5ae4c924abd86f51ddde5b55ae624106bfb3ab28340abaea9fd3c20d
+
 Package: com.ylr.wifimasterkeyadkiller
 Name: WiFi Master Key AdKiiler
 Author: ylr <ylr638058@gmail.com>

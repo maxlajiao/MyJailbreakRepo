@@ -2,9 +2,9 @@
 
 # 我的越狱插件源
 
-![typing](https://readme-typing-svg.demolab.com/?font=Fira%20Code&weight=600&size=24&pause=1000&color=4FC3F7&center=true&vCenter=true&width=620&height=50&random=false&lines=%E6%88%91%E7%9A%84%E8%B6%8A%E7%8B%B1%E6%8F%92%E4%BB%B6%E6%BA%90%3BMy%20Jailbreak%20Repo%3Biphoneos-arm64)
+![typing](https://readme-typing-svg.demolab.com/?font=Fira%20Code&weight=600&size=24&pause=1000&color=4FC3F7&center=true&vCenter=true&width=620&height=50&random=false&lines=%E6%88%91%E7%9A%84%E8%B6%8A%E7%8B%B1%E6%8F%92%E4%BB%B6%E6%BA%90%3BMy%20Jailbreak%20Repo%3Biphoneos-arm64%20%C2%B7%20iphoneos-arm64e)
 
-![](https://img.shields.io/badge/Packages-1-4FC3F7?style=for-the-badge) ![](https://img.shields.io/badge/Arch-iphoneos-arm64-30363D?style=for-the-badge) ![](https://img.shields.io/badge/Suite-stable-34C759?style=for-the-badge)
+![](https://img.shields.io/badge/Packages-2-4FC3F7?style=for-the-badge) ![](https://img.shields.io/badge/Arch-iphoneos-arm64%20%C2%B7%20iphoneos-arm64e-30363D?style=for-the-badge) ![](https://img.shields.io/badge/Suite-stable-34C759?style=for-the-badge)
 
 自用插件备份，换机后加源直接恢复
 
