@@ -9,8 +9,21 @@ window.REPO_DATA = {
     "SOURCE_NOTE": "自用插件备份，换机后加源直接恢复",
     "SOURCE_URL": "https://maxlajiao.github.io/MyJailbreakRepo/"
   },
-  "packages": [],
+  "packages": [
+    {
+      "package": "com.ylr.wifimasterkeyadkiller",
+      "name": "WiFi Master Key AdKiiler",
+      "version": "1.5.5",
+      "architecture": "iphoneos-arm64",
+      "description": "尝试hookwifi万能药师去开屏、首页、用户页以及列表页等烦人广告！",
+      "filename": "debs/ylr.wifimasterkeyadkiller_arm64.deb",
+      "size": 11012,
+      "date": "2026-12-29T19:13:59+08:00",
+      "depiction": ""
+    }
+  ],
   "dates": {
+    "debs/ylr.wifimasterkeyadkiller_arm64.deb": "2026-12-29T19:13:59+08:00",
     "debs/.gitkeep": "2026-12-29T07:21:33Z"
   }
 };

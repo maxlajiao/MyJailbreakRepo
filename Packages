@@ -1,0 +1,14 @@
+Package: com.ylr.wifimasterkeyadkiller
+Name: WiFi Master Key AdKiiler
+Author: ylr <ylr638058@gmail.com>
+Description: 尝试hookwifi万能药师去开屏、首页、用户页以及列表页等烦人广告！
+Depends: mobilesubstrate,firmware (>= 14.0)
+Maintainer: ylr <ylr638058@gmail.com>
+Section: ylr-Tweaks
+Architecture: iphoneos-arm64
+Version: 1.5.5
+Installed-Size: 168
+Filename: debs/ylr.wifimasterkeyadkiller_arm64.deb
+Size: 11012
+MD5sum: 4d896ea0d952a721dde49b8d1eb859a5
+SHA256: 32b2fd86c8ce6b8a5d7defbe0715868529e8c315382557041086fd95bce328b6

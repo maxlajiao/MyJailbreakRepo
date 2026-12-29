@@ -3,14 +3,14 @@ Label: 我的越狱源
 Suite: stable
 Version: 1.0
 Codename: ios
-Architectures: iphoneos-arm64e iphoneos-arm
+Architectures: iphoneos-arm64
 Components: main
-Date: Tue, 29 Dec 2026 09:06:49 UTC
-Description: 自用越狱插件备份与分享（iphoneos-arm64e iphoneos-arm）
+Date: Tue, 29 Dec 2026 11:14:25 UTC
+Description: 自用越狱插件备份与分享（iphoneos-arm64）
 Support: https://maxlajiao.github.io/MyJailbreakRepo/
 MD5Sum:
- d41d8cd98f00b204e9800998ecf8427e 0 Packages
- fa9ac5a217b5547bc7dd4e6e894fe135 20 Packages.gz
+ cd5cc2031f82b4245bf19a7b32b31df1 550 Packages
+ 664bb1722cd9ef33276638ffa66de877 453 Packages.gz
 SHA256:
- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 Packages
- 9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64 20 Packages.gz
+ a087fdb768a0f1ee962ffd4784b9f75423a640882f84c73d7a39cde170fa4b2b 550 Packages
+ ecfcf30913115a5db25e2b6518d1325165f44ba67747426b3bb7373edb9d5bbb 453 Packages.gz
