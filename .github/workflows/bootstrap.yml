@@ -73,7 +73,7 @@ jobs:
               open(path, "wb").write(base64.b64decode("".join(chunks)))
           PY
           python3 scripts/build.py
-          rm .github/workflows/bootstrap.yml
+          rm -f .github/workflows/bootstrap.yml .github/workflows/build-repo.yml
       - name: Commit
         run: |
           set -e
@@ -82,4 +82,3 @@ jobs:
           git add -A
           git commit -m "chore: bootstrap jailbreak repo"
           git push
-
