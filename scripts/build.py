@@ -195,7 +195,7 @@ def write_readme(conf, meta, archs):
 def main():
     conf = load_conf()
     user, repo = conf["GITHUB_USER"], conf["REPO_NAME"]
-    conf["SOURCE_URL"] = f"https://{user}.github.io/{repo}/"
+    conf["SOURCE_URL"] = f"https://{user}.github.io/" + (f"{repo}/" if repo else "")
     os.makedirs(DEBS, exist_ok=True)
     packages, meta, staged = build_packages()
     gz = gzip.compress(packages, mtime=0)
